@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>voics · find your bottleneck · pre-call workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --wine: #5A1A2E;
+  --wine-deep: #3F1220;
+  --wine-warm: #6B2238;
+  --wine-ink: #2A0810;
+  --pink: #F4A6B6;
+  --pink-soft: #FAD4DC;
+  --pink-eyebrow: #D87A8C;
+  --pink-bg: #FCEDF0;
+  --pink-bg-soft: #FFF5F7;
+  --text: #1E0D14;
+  --text-muted: #6B4751;
+  --border: #F0CAD2;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  background: #ddd;
+}
+body { padding: 20px 0; }
+@media print { body { padding: 0; background: #fff; } }
+
+.page {
+  width: 210mm;
+  height: 297mm;
+  padding: 17mm 22mm 13mm;
+  position: relative;
+  page-break-after: always;
+  overflow: hidden;
+  background: var(--pink-bg);
+  margin: 0 auto 20px;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+}
+@media print {
+  .page { margin: 0; box-shadow: none; }
+  .page:last-child { page-break-after: auto; }
+}
+
+.eyebrow-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 9px; font-weight: 600; letter-spacing: 0.18em;
+  color: var(--pink-eyebrow); text-transform: uppercase;
+}
+.wordmark {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--wine);
+}
+.wordmark.light { color: rgba(255,255,255,0.95); }
+.cover .eyebrow { color: var(--pink); }
+.footer-row {
+  position: absolute; left: 22mm; right: 22mm; bottom: 11mm;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 8px; font-weight: 600; letter-spacing: 0.16em;
+  color: var(--pink-eyebrow); text-transform: uppercase;
+}
+.footer-row.light { color: rgba(244,166,182,0.85); }
+
+/* ============= COVER ============= */
+.cover {
+  background: radial-gradient(ellipse at 30% 20%, var(--wine-warm) 0%, var(--wine) 35%, var(--wine-deep) 100%);
+  color: white;
+}
+.cover-content { margin-top: 60mm; }
+.cover .label {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+  color: var(--pink); text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.cover h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 92px;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  color: white;
+  margin-bottom: 28px;
+}
+.cover h1 em { font-style: italic; font-weight: 500; color: var(--pink); }
+.cover .lede {
+  font-size: 14.5px; line-height: 1.55;
+  color: rgba(255,255,255,0.88);
+  max-width: 105mm; font-weight: 400;
+}
+.cover-stats {
+  position: absolute; left: 22mm; right: 22mm; bottom: 26mm;
+  display: flex; gap: 22mm;
+}
+.stat .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500; font-style: italic;
+  font-size: 38px; line-height: 1; color: var(--pink);
+}
+.stat .lbl {
+  font-size: 10.5px; color: rgba(255,255,255,0.78);
+  margin-top: 4px; font-weight: 400;
+}
+
+/* ============= INNER PAGES ============= */
+.page-title-block { margin-top: 12mm; margin-bottom: 6mm; }
+.tag-line {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+  color: var(--pink-eyebrow); text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 44px; line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--text); margin-bottom: 16px;
+}
+.page-title em { font-style: italic; font-weight: 500; color: var(--wine); }
+.lede-body {
+  font-size: 12.5px; line-height: 1.6;
+  color: var(--text); max-width: 155mm; margin-bottom: 12px;
+}
+
+.callout-pink {
+  background: var(--pink-soft);
+  border-radius: 6px;
+  padding: 13px 18px 15px;
+  margin: 14px 0 18px;
+}
+.callout-pink .lbl {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.2em;
+  color: var(--wine); text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.callout-pink p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-weight: 500;
+  font-size: 16px; line-height: 1.4;
+  color: var(--wine-deep);
+}
+.bold-line {
+  font-size: 13px; font-weight: 600;
+  color: var(--text); margin: 14px 0 12px;
+}
+.levers {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px 12px; margin-top: 6px;
+}
+.lever {
+  background: var(--pink-bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 14px 14px;
+}
+.lever .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-weight: 600;
+  font-size: 14px; color: var(--pink-eyebrow);
+  letter-spacing: 0.05em; margin-bottom: 4px;
+}
+.lever h4 { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.lever p { font-size: 11px; line-height: 1.45; color: var(--text); }
+.cta-line {
+  font-size: 12.5px; line-height: 1.55;
+  margin-top: 14px; color: var(--text);
+}
+.cta-line strong { font-weight: 700; }
+
+/* ============= SECTION MARKERS ============= */
+.section-marker {
+  display: flex; align-items: flex-end; gap: 14px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-top: 12mm;
+}
+.section-marker:first-child { margin-top: 10mm; }
+.section-marker .roman {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-weight: 600;
+  font-size: 56px; line-height: 0.85;
+  color: var(--pink-eyebrow);
+  letter-spacing: -0.02em;
+  margin-bottom: -3px;
+}
+.section-marker .marker-label { flex: 1; padding-bottom: 5px; }
+.section-marker .label-top {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.24em;
+  color: var(--pink-eyebrow); text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.section-marker .label-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500; font-style: italic;
+  font-size: 22px; line-height: 1; color: var(--wine);
+  letter-spacing: -0.01em;
+}
+
+/* ============= ID BLOCK ============= */
+.id-block { margin-top: 4mm; }
+.id-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+}
+.id-field { display: flex; flex-direction: column; }
+.id-field.full { grid-column: 1 / -1; }
+.id-field label {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.18em;
+  color: var(--wine); text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.id-field .line {
+  border-bottom: 1.2px solid var(--border);
+  height: 18px;
+}
+.id-pills {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px;
+}
+.id-pill {
+  display: flex; align-items: center; gap: 5px;
+  border: 1px solid var(--border); border-radius: 20px;
+  padding: 4px 9px; font-size: 10px; color: var(--text);
+  background: white;
+}
+.id-pill .box {
+  width: 9px; height: 9px;
+  border: 1.2px solid var(--pink-eyebrow);
+  border-radius: 2px;
+}
+
+/* ============= QUESTIONS ============= */
+.q-block { margin-top: 9px; margin-bottom: 0; }
+.q-block .q-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-weight: 500;
+  font-size: 11.5px; color: var(--pink-eyebrow);
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.q-block .q {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500; font-size: 15.5px; line-height: 1.22;
+  color: var(--wine-ink); margin-bottom: 6px;
+}
+.q-block .q em { font-style: italic; color: var(--wine); }
+.answers { display: flex; flex-direction: column; gap: 4px; }
+.answer {
+  display: flex; align-items: center; gap: 9px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 7px 11px;
+  font-size: 11px; color: var(--text);
+}
+.answer .box {
+  flex-shrink: 0;
+  width: 12px; height: 12px;
+  border: 1.4px solid var(--pink-eyebrow);
+  border-radius: 3px; background: white;
+}
+
+/* ============= FREE-TEXT ============= */
+.free-text {
+  background: #FFF6C8;
+  border-left: 3px solid var(--wine);
+  border-radius: 4px;
+  padding: 10px 14px 14px;
+  margin-top: 9px;
+}
+.free-text .lbl {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.18em;
+  color: var(--wine); text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.free-text .q {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500; font-style: italic;
+  font-size: 14px; line-height: 1.3;
+  color: var(--wine-ink); margin-bottom: 7px;
+}
+.free-text .line {
+  border-bottom: 1px solid rgba(0,0,0,0.18); height: 14px;
+}
+
+/* ============= DIAGNOSIS PAGE ============= */
+.score-howto {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px 16px;
+  margin: 4mm 0 5mm;
+  font-size: 12px; line-height: 1.55;
+}
+.score-howto strong { font-weight: 700; color: var(--wine); }
+.score-howto .lbl {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.2em;
+  color: var(--pink-eyebrow); text-transform: uppercase;
+  margin-bottom: 7px;
+}
+.score-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 8px; margin-top: 10px;
+}
+.score-cell {
+  background: var(--pink-bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 7px 8px; font-size: 10.5px;
+  text-align: center;
+}
+.score-cell .lever-name {
+  font-weight: 700; color: var(--wine);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 3px;
+}
+.score-cell .score-line {
+  display: flex; justify-content: center; align-items: baseline; gap: 4px;
+}
+.score-cell .my-score {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-weight: 600;
+  font-size: 22px; color: var(--wine);
+  min-width: 22px;
+  border-bottom: 1.2px solid var(--pink-eyebrow);
+  padding: 0 5px; display: inline-block;
+}
+.score-cell .of { font-size: 10px; color: var(--text-muted); }
+
+.diagnosis-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+}
+.dx-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 13px 11px;
+}
+.dx-card .badge {
+  display: inline-block;
+  background: var(--wine); color: white;
+  font-size: 8.5px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 3px 7px; border-radius: 3px;
+  margin-bottom: 6px;
+}
+.dx-card h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600; font-size: 16px;
+  color: var(--wine); margin-bottom: 7px; line-height: 1.15;
+}
+.dx-card h4 em { font-style: italic; }
+.dx-line {
+  font-size: 10.5px; line-height: 1.45;
+  color: var(--text); margin-bottom: 5px;
+}
+.dx-line strong { font-weight: 700; color: var(--wine-deep); }
+
+.send-cta {
+  margin-top: 5mm;
+  background: radial-gradient(ellipse at 30% 20%, var(--wine-warm) 0%, var(--wine) 60%, var(--wine-deep) 100%);
+  border-radius: 8px;
+  padding: 13px 18px 15px;
+  color: white;
+}
+.send-cta .lbl {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.22em;
+  color: var(--pink); text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.send-cta h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500; font-size: 22px; line-height: 1.15;
+  margin-bottom: 6px;
+}
+.send-cta h3 em { font-style: italic; color: var(--pink); }
+.send-cta p {
+  font-size: 11px; line-height: 1.5;
+  color: rgba(255,255,255,0.9);
+}
+.send-cta p strong { color: var(--pink); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- =================== PAGE 1 · COVER =================== -->
+<section class="page cover">
+  <div class="eyebrow-row">
+    <span class="wordmark light">voics.</span>
+    <span class="eyebrow">Pre-call prep</span>
+  </div>
+
+  <div class="cover-content">
+    <div class="label">Before we talk</div>
+    <h1>Find your<br><em>bottleneck.</em></h1>
+    <p class="lede">Twelve questions. Three minutes. You'll know the one thing actually holding you back before we get on the call. Fill it in. Confirm your slot. Bring it with you.</p>
+  </div>
+
+  <div class="cover-stats">
+    <div class="stat"><div class="num">4</div><div class="lbl">levers, one is yours</div></div>
+    <div class="stat"><div class="num">12</div><div class="lbl">quick questions</div></div>
+    <div class="stat"><div class="num">1</div><div class="lbl">conversation that fixes it</div></div>
+  </div>
+
+  <div class="footer-row light">
+    <span>voics · scale your coaching or agency business</span>
+    <span>Pre-call workbook</span>
+  </div>
+</section>
+
+<!-- =================== PAGE 2 · FRAMEWORK =================== -->
+<section class="page">
+  <div class="eyebrow-row">
+    <span class="eyebrow">Pre-call · Before we talk</span>
+    <span class="wordmark">voics.</span>
+  </div>
+
+  <div class="page-title-block">
+    <div class="tag-line">From the free course</div>
+    <h2 class="page-title">The problem is rarely <em>where you think.</em></h2>
+    <p class="lede-body">When a doctor treats a sore ear, they don't hunt for fifty things across your body. They find the one cause and give you the one prescription. Most businesses stuck between 5K and 50K a month do the opposite — they treat the obvious symptom ("I need more leads") and never touch the real constraint.</p>
+  </div>
+
+  <div class="callout-pink">
+    <div class="lbl">The core idea</div>
+    <p>"You can't out-traffic a positioning problem, and you can't out-post a sales problem. Find the one thing that's actually holding you back, then fix only that."</p>
+  </div>
+
+  <p class="bold-line">There are four levers in any coaching or agency business. At any moment, one of them is the real constraint.</p>
+
+  <div class="levers">
+    <div class="lever">
+      <div class="num">01</div>
+      <h4>Offer</h4>
+      <p>A painful problem, a specific person, a price that matches the result. A bleeding-neck offer, not a vitamin. If this is off, nothing downstream works.</p>
+    </div>
+    <div class="lever">
+      <div class="num">02</div>
+      <h4>Content &amp; traffic</h4>
+      <p>The right attention coming in, with a path that routes it to a conversation. And before making more — the warm leads already in your pipeline.</p>
+    </div>
+    <div class="lever">
+      <div class="num">03</div>
+      <h4>Sales</h4>
+      <p>What happens between someone raising their hand and becoming a client. Most-misdiagnosed lever, because it feels like a leads problem.</p>
+    </div>
+    <div class="lever">
+      <div class="num">04</div>
+      <h4>Scale</h4>
+      <p>Once the front end works, the constraint is you — time, team, or a product that can't be delivered at higher volume. People, process, product.</p>
+    </div>
+  </div>
+
+  <p class="cta-line">The next pages find <strong>your</strong> one. Twelve questions, three per lever. Tick what's true, not what sounds good. Then read the diagnosis and confirm the call.</p>
+
+  <div class="footer-row">
+    <span>voics · pre-call prep</span>
+    <span>Page 2 of 6</span>
+  </div>
+</section>
+
+<!-- =================== PAGE 3 · ABOUT YOU + OFFER (3Q) =================== -->
+<section class="page">
+  <div class="eyebrow-row">
+    <span class="eyebrow">Pre-call · Find your bottleneck</span>
+    <span class="wordmark">voics.</span>
+  </div>
+
+  <div class="section-marker">
+    <div class="roman">00</div>
+    <div class="marker-label">
+      <div class="label-top">First</div>
+      <div class="label-main">About you.</div>
+    </div>
+  </div>
+
+  <div class="id-block">
+    <div class="id-grid">
+      <div class="id-field full"><label>Your name</label><div class="line"></div></div>
+      <div class="id-field"><label>Your business</label><div class="line"></div></div>
+      <div class="id-field"><label>Site or main social (one link)</label><div class="line"></div></div>
+      <div class="id-field full"><label>What you sell, in one line</label><div class="line"></div></div>
+      <div class="id-field full">
+        <label>Current monthly revenue</label>
+        <div class="id-pills">
+          <div class="id-pill"><span class="box"></span>Under $5K</div>
+          <div class="id-pill"><span class="box"></span>$5K–$15K</div>
+          <div class="id-pill"><span class="box"></span>$15K–$50K</div>
+          <div class="id-pill"><span class="box"></span>$50K–$100K</div>
+          <div class="id-pill"><span class="box"></span>$100K+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-marker">
+    <div class="roman">01</div>
+    <div class="marker-label">
+      <div class="label-top">Lever one</div>
+      <div class="label-main">The offer.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-num">Q1</div>
+    <div class="q">Can you describe what you do in <em>one sentence</em> that lands?</div>
+    <div class="answers">
+      <div class="answer"><span class="box"></span>No, I can't get it to one clear sentence</div>
+      <div class="answer"><span class="box"></span>I have one, but it doesn't always land</div>
+      <div class="answer"><span class="box"></span>Yes, the right person responds every time</div>
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-num">Q2</div>
+    <div class="q">When you pitch your price, <em>what happens?</em></div>
+    <div class="answers">
+      <div class="answer"><span class="box"></span>I'm not sure the problem is painful enough to charge this</div>
+      <div class="answer"><span class="box"></span>It's clear, but I keep hearing "too expensive"</div>
+      <div class="answer"><span class="box"></span>People close at the price, little friction</div>
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-num">Q3</div>
+    <div class="q">How long has this offer been in <em>its current form?</em></div>
+    <div class="answers">
+      <div class="answer"><span class="box"></span>Brand new, or I'm changing it constantly</div>
+      <div class="answer"><span class="box"></span>3 to 12 months, still finding its feet</div>
+      <div class="answer"><span class="box"></span>12+ months, dialled in</div>
+    </div>
+  </div>
+
+  <div class="footer-row">
+    <span>voics · pre-call prep</span>
+    <span>Page 3 of 6</span>
+  </div>
+</section>
+
+<!-- =================== PAGE 4 · CONTENT (3Q) + SALES (3Q) =================== -->
+<section class="page">
+  <div class="eyebrow-row">
+    <span class="eyebrow">Pre-call · Find your bottleneck</span>
+    <span class="wordmark">voics.</span>
+  </div>
+
+  <div class="section-marker" style="margin-top: 10mm;">
+    <div class="roman">02</div>
+    <div class="marker-label">
+      <div class="label-top">Lever two</div>
+      <div class="label-main">Content &amp; traffic.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-num">Q4</div>
+    <div class="q">When someone finds you, <em>what do they usually do next?</em></div>
+    <div class="answers">
+      <div class="answer"><span class="box"></span>Nothing, or they follow but never book</div>
+      <div class="answer"><span class="box"></span>They DM but rarely book</div>
+      <div class="answer"><span class="box"></span>They book qualified calls</div>
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-num">Q5</div>
+    <div class="q">Bookings a week from your <em>organic content?</em></div>
+    <div class="answers">
+      <div class="answer"><span class="box"></span>0 to 1</div>
+      <div class="answer"><span class="box"></span>2 to 3</div>
+      <div class="answer"><span class="box"></span>4 or more</div>
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-num">Q6</div>
+    <div class="q">Where does most of your attention <em>come from right now?</em></div>
+    <div class="answers">
+      <div class="answer"><span class="box"></span>Cold outbound only — I chase every lead</div>
+      <div class="answer"><span class="box"></span>A mix of inbound and outbound</div>
+      <div class="answer"><span class="box"></span>Mostly inbound — content is doing the work</div>
+    </div>
+  </div>
+
+  <div class="section-marker">
+    <div class="roman">03</div>
+    <div class="marker-label">
+      <div class="label-top">Lever three</div>
+      <div class="label-main">The sales process.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-num">Q7</div>
+    <div class="q">Who takes <em>your sales calls?</em></div>
+    <div class="answers">
+      <div class="answer"><span class="box"></span>I sell in DMs or by sending a doc</div>
+      <div class="answer"><span class="box"></span>Only me, every call</div>
+      <div class="answer"><span class="box"></span>Me plus a setter or closer</div>
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-num">Q8</div>
+    <div class="q">Your close rate on calls <em>that happen?</em></div>
+    <div class="answers">
+      <div class="answer"><span class="box"></span>I don't track it</div>
+      <div class="answer"><span class="box"></span>Under 35%</div>
+      <div class="answer"><span class="box"></span>35% or higher</div>
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-num">Q9</div>
+    <div class="q">Of people who book, <em>how many actually show up?</em></div>
+    <div class="answers">
+      <div class="answer"><span class="box"></span>Under 50%</div>
+      <div class="answer"><span class="box"></span>50 to 75%</div>
+      <div class="answer"><span class="box"></span>75% or higher</div>
+    </div>
+  </div>
+
+  <div class="footer-row">
+    <span>voics · pre-call prep</span>
+    <span>Page 4 of 6</span>
+  </div>
+</section>
+
+<!-- =================== PAGE 5 · SCALE (3Q) + FREE-TEXT =================== -->
+<section class="page">
+  <div class="eyebrow-row">
+    <span class="eyebrow">Pre-call · Find your bottleneck</span>
+    <span class="wordmark">voics.</span>
+  </div>
+
+  <div class="section-marker" style="margin-top: 10mm;">
+    <div class="roman">04</div>
+    <div class="marker-label">
+      <div class="label-top">Lever four</div>
+      <div class="label-main">Scale &amp; infrastructure.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-num">Q10</div>
+    <div class="q">If revenue doubled tomorrow, <em>what breaks first?</em></div>
+    <div class="answers">
+      <div class="answer"><span class="box"></span>No team to deliver it, or I'd burn out</div>
+      <div class="answer"><span class="box"></span>Sales couldn't handle the volume</div>
+      <div class="answer"><span class="box"></span>Nothing, I'm built for it</div>
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-num">Q11</div>
+    <div class="q">How much is documented vs <em>in your head?</em></div>
+    <div class="answers">
+      <div class="answer"><span class="box"></span>Almost nothing</div>
+      <div class="answer"><span class="box"></span>Some, but most lives in my head</div>
+      <div class="answer"><span class="box"></span>The team can run most things without me</div>
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-num">Q12</div>
+    <div class="q">How much of your week goes to <em>delivery vs growth?</em></div>
+    <div class="answers">
+      <div class="answer"><span class="box"></span>Almost all delivery — no time to grow</div>
+      <div class="answer"><span class="box"></span>Roughly split</div>
+      <div class="answer"><span class="box"></span>Mostly growth — delivery runs without me</div>
+    </div>
+  </div>
+
+  <div class="section-marker">
+    <div class="roman">05</div>
+    <div class="marker-label">
+      <div class="label-top">In your words</div>
+      <div class="label-main">Tell us the rest.</div>
+    </div>
+  </div>
+
+  <div class="free-text">
+    <div class="lbl">Question</div>
+    <div class="q">In one sentence — what's the <em>single biggest thing</em> holding your business back right now?</div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+
+  <div class="free-text">
+    <div class="lbl">Question</div>
+    <div class="q">One thing you want to walk away from <em>the call knowing:</em></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+
+  <div class="footer-row">
+    <span>voics · pre-call prep</span>
+    <span>Page 5 of 6</span>
+  </div>
+</section>
+
+<!-- =================== PAGE 6 · DIAGNOSIS =================== -->
+<section class="page">
+  <div class="eyebrow-row">
+    <span class="eyebrow">Pre-call · Your diagnosis</span>
+    <span class="wordmark">voics.</span>
+  </div>
+
+  <div class="page-title-block" style="margin-top: 10mm; margin-bottom: 4mm;">
+    <div class="tag-line">Score it</div>
+    <h2 class="page-title" style="font-size: 38px;">Find your <em>one.</em></h2>
+  </div>
+
+  <div class="score-howto">
+    <div class="lbl">How to read your answers</div>
+    Each question's first option is worth <strong>1 point</strong>, the second <strong>2 points</strong>, the third <strong>3 points</strong>. Add the three questions inside each lever. Whichever lever scored <strong>lowest</strong> is your bottleneck. If two are tied, choose the one further up the list — <strong>Offer beats Content beats Sales beats Scale</strong>, because each one bottlenecks the next.
+
+    <div class="score-grid">
+      <div class="score-cell">
+        <div class="lever-name">01 · Offer</div>
+        <div class="score-line"><span class="my-score">&nbsp;</span><span class="of">/ 9</span></div>
+      </div>
+      <div class="score-cell">
+        <div class="lever-name">02 · Content</div>
+        <div class="score-line"><span class="my-score">&nbsp;</span><span class="of">/ 9</span></div>
+      </div>
+      <div class="score-cell">
+        <div class="lever-name">03 · Sales</div>
+        <div class="score-line"><span class="my-score">&nbsp;</span><span class="of">/ 9</span></div>
+      </div>
+      <div class="score-cell">
+        <div class="lever-name">04 · Scale</div>
+        <div class="score-line"><span class="my-score">&nbsp;</span><span class="of">/ 9</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="diagnosis-grid">
+    <div class="dx-card">
+      <span class="badge">If 01 scored lowest</span>
+      <h4>Your bottleneck is <em>the offer.</em></h4>
+      <p class="dx-line"><strong>Signal —</strong> your one-liner doesn't land, or the price meets too much friction.</p>
+      <p class="dx-line"><strong>Why it's misdiagnosed —</strong> people blame leads. But more traffic to a confused offer = more no's, faster. Volume doesn't fix positioning.</p>
+      <p class="dx-line"><strong>What we work on —</strong> rebuild it. A bleeding-neck problem, a specific person, a price that matches the result. Everything downstream gets easier.</p>
+    </div>
+
+    <div class="dx-card">
+      <span class="badge">If 02 scored lowest</span>
+      <h4>Your bottleneck is <em>content &amp; traffic.</em></h4>
+      <p class="dx-line"><strong>Signal —</strong> not enough of the right people find you, or they find you and don't act.</p>
+      <p class="dx-line"><strong>Why it's misdiagnosed —</strong> "I need to post more." Volume without a path to a conversation is noise. Most coaches sitting on warm DMs are missing money already in front of them.</p>
+      <p class="dx-line"><strong>What we work on —</strong> a route from attention to conversation, and an audit of the warm pipeline you already have before chasing cold.</p>
+    </div>
+
+    <div class="dx-card">
+      <span class="badge">If 03 scored lowest</span>
+      <h4>Your bottleneck is <em>sales.</em></h4>
+      <p class="dx-line"><strong>Signal —</strong> leads come in, calls happen, money doesn't move — or shows up at half-strength.</p>
+      <p class="dx-line"><strong>Why it's misdiagnosed —</strong> it almost always feels like a leads problem. But under 35%, low show rate, or no tracking = the front end isn't the issue. Conversion is.</p>
+      <p class="dx-line"><strong>What we work on —</strong> the close mechanic. Who runs the call, what's said, what's tracked, what's broken — including show rate before the call even starts.</p>
+    </div>
+
+    <div class="dx-card">
+      <span class="badge">If 04 scored lowest</span>
+      <h4>Your bottleneck is <em>scale.</em></h4>
+      <p class="dx-line"><strong>Signal —</strong> front end works, you're the cap. If revenue doubled tomorrow, you'd burn or break.</p>
+      <p class="dx-line"><strong>Why it's misdiagnosed —</strong> "I just need to grow." Growth on a broken back end is a worse problem, not a bigger business.</p>
+      <p class="dx-line"><strong>What we work on —</strong> people, process, product. What gets out of your head, what gets a team, what gets templatised.</p>
+    </div>
+  </div>
+
+  <div class="send-cta">
+    <div class="lbl">Last step — lock it in</div>
+    <h3>Confirm your call <em>before the slot is released.</em></h3>
+    <p>Slots are limited and we hold them for confirmed prospects only. <strong>Send this back</strong> to your success specialist — their email is on your Google Calendar invite as the organiser. Without confirmation 24h before the call, we release the spot.</p>
+  </div>
+
+  <div class="footer-row">
+    <span>voics · scale your coaching or agency business</span>
+    <span>Page 6 of 6 · Bring this with you</span>
+  </div>
+</section>
+
+</body>
+</html>

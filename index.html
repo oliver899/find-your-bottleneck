@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>voics · find your bottleneck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --wine: #5A1A2E;
+  --wine-deep: #3F1220;
+  --wine-warm: #6B2238;
+  --wine-ink: #2A0810;
+  --pink: #F4A6B6;
+  --pink-soft: #FAD4DC;
+  --pink-eyebrow: #D87A8C;
+  --pink-bg: #FCEDF0;
+  --pink-bg-soft: #FFF5F7;
+  --pink-line: #F0CAD2;
+  --pink-line-soft: #F7DCE2;
+  --text: #1E0D14;
+  --text-muted: #6B4751;
+  --text-soft: #8B6E76;
+  --border: #F0CAD2;
+  --border-focus: #D87A8C;
+  --yellow: #FFF6C8;
+  --yellow-border: #F0E29A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text);
+  background: var(--pink-bg);
+  -webkit-font-smoothing: antialiased;
+}
+body { min-height: 100vh; }
+::selection { background: var(--wine); color: white; }
+
+/* ============= HERO ============= */
+.hero {
+  background: radial-gradient(ellipse at 30% 20%, var(--wine-warm) 0%, var(--wine) 40%, var(--wine-deep) 100%);
+  color: white;
+  padding: 38px 24px 60px;
+  position: relative;
+}
+.hero-inner { max-width: 720px; margin: 0 auto; }
+.brand-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 36px;
+}
+.wordmark {
+  font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: white;
+}
+.eyebrow {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--pink);
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500; font-size: 58px; line-height: 0.98;
+  letter-spacing: -0.015em; color: white; margin-bottom: 18px;
+}
+.hero h1 em { font-style: italic; color: var(--pink); }
+.hero p {
+  font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.88);
+  max-width: 560px;
+}
+.hero-stats {
+  display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap;
+}
+.hero-stat .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-weight: 600; font-size: 32px;
+  line-height: 1; color: var(--pink);
+}
+.hero-stat .lbl {
+  font-size: 10.5px; color: rgba(255,255,255,0.78); margin-top: 4px;
+}
+@media (max-width: 560px) {
+  .hero { padding: 28px 20px 46px; }
+  .hero h1 { font-size: 42px; }
+  .hero p { font-size: 14px; }
+  .hero-stats { gap: 20px; }
+}
+
+/* ============= MAIN ============= */
+.container {
+  max-width: 720px; margin: 0 auto;
+  padding: 0 24px 80px;
+}
+@media (max-width: 560px) { .container { padding: 0 18px 60px; } }
+
+/* ============= FRAMEWORK INTRO ============= */
+.framework {
+  background: white; border-radius: 14px;
+  padding: 26px 30px 28px;
+  margin-top: -36px;
+  position: relative; z-index: 2;
+  box-shadow: 0 8px 32px rgba(58,16,28,0.08);
+}
+@media (max-width: 560px) { .framework { padding: 22px 22px 24px; } }
+.framework .tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
+  color: var(--pink-eyebrow); text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.framework h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500; font-size: 32px; line-height: 1.08;
+  color: var(--text); margin-bottom: 14px; letter-spacing: -0.01em;
+}
+.framework h2 em { font-style: italic; color: var(--wine); }
+.framework p {
+  font-size: 14px; line-height: 1.6; color: var(--text);
+  margin-bottom: 14px;
+}
+.framework .quote {
+  background: var(--pink-soft); border-radius: 8px;
+  padding: 14px 18px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-weight: 500;
+  font-size: 16px; line-height: 1.4; color: var(--wine-deep);
+  margin: 14px 0 16px;
+}
+.framework .levers-mini {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px;
+  margin-top: 14px;
+}
+.framework .lever-mini {
+  background: var(--pink-bg-soft); border: 1px solid var(--border);
+  border-radius: 6px; padding: 9px 11px;
+}
+.framework .lever-mini .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-weight: 600;
+  font-size: 13px; color: var(--pink-eyebrow); margin-bottom: 2px;
+}
+.framework .lever-mini .name {
+  font-size: 12px; font-weight: 700; color: var(--text);
+}
+@media (max-width: 480px) {
+  .framework .levers-mini { grid-template-columns: 1fr; }
+}
+
+/* ============= EDITORIAL SECTIONS ============= */
+.section {
+  margin-top: 48px;
+  position: relative;
+}
+.section-marker {
+  display: flex; align-items: flex-end; gap: 16px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--pink-line);
+  padding-bottom: 14px;
+}
+.section-marker .roman {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-weight: 600;
+  font-size: 76px; line-height: 0.85;
+  color: var(--pink-eyebrow);
+  letter-spacing: -0.02em;
+  margin-bottom: -6px;
+}
+.section-marker .marker-label {
+  flex: 1;
+  padding-bottom: 8px;
+}
+.section-marker .label-top {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.24em;
+  color: var(--pink-eyebrow); text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.section-marker .label-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500; font-style: italic;
+  font-size: 28px; line-height: 1; color: var(--wine);
+  letter-spacing: -0.01em;
+}
+@media (max-width: 480px) {
+  .section { margin-top: 38px; }
+  .section-marker .roman { font-size: 58px; }
+  .section-marker .label-main { font-size: 22px; }
+}
+
+/* ============= ABOUT-YOU FIELDS (editorial) ============= */
+.id-field { margin-top: 22px; }
+.id-field .id-lbl {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
+  color: var(--wine); text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+}
+.id-field input.line-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.4px solid var(--pink-line);
+  padding: 8px 0 9px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; color: var(--wine-ink);
+  transition: border-color 0.15s;
+}
+.id-field input.line-input::placeholder {
+  color: var(--text-soft); font-style: italic; font-weight: 400;
+  font-size: 17px;
+}
+.id-field input.line-input:focus {
+  outline: none; border-bottom-color: var(--wine);
+}
+
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.pill {
+  display: flex; align-items: center; gap: 6px;
+  border: 1.4px solid var(--pink-line);
+  border-radius: 22px;
+  padding: 8px 14px;
+  font-size: 13px; color: var(--text);
+  background: white;
+  cursor: pointer; user-select: none;
+  transition: all 0.15s;
+}
+.pill input { display: none; }
+.pill:hover { border-color: var(--border-focus); }
+.pill.checked {
+  background: var(--wine); color: white; border-color: var(--wine);
+}
+
+/* ============= QUESTIONS (editorial) ============= */
+.q-block { margin-top: 26px; }
+.q-block .q-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-weight: 500;
+  font-size: 13px; color: var(--pink-eyebrow);
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.q-block .q-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500; font-size: 21px; line-height: 1.25;
+  color: var(--wine-ink);
+  letter-spacing: -0.005em;
+  margin-bottom: 12px;
+  max-width: 600px;
+}
+.q-block .q-text em { font-style: italic; color: var(--wine); }
+
+.answers { display: flex; flex-direction: column; gap: 7px; }
+.answer {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: white;
+  border: 1.4px solid var(--pink-line);
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-size: 13.5px; color: var(--text);
+  cursor: pointer; user-select: none;
+  transition: all 0.15s;
+  line-height: 1.42;
+}
+.answer:hover {
+  border-color: var(--border-focus);
+  background: var(--pink-bg-soft);
+}
+.answer input { display: none; }
+.answer .box {
+  flex-shrink: 0;
+  width: 18px; height: 18px;
+  border: 1.6px solid var(--pink-eyebrow);
+  border-radius: 4px;
+  background: white; margin-top: 1px;
+  position: relative;
+  transition: all 0.15s;
+}
+.answer.checked {
+  background: var(--wine); color: white;
+  border-color: var(--wine);
+}
+.answer.checked .box {
+  background: var(--pink); border-color: var(--pink);
+}
+.answer.checked .box::after {
+  content: '';
+  position: absolute;
+  left: 4px; top: 0px;
+  width: 6px; height: 11px;
+  border: solid var(--wine-deep);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ============= FREE-TEXT (editorial yellow callout) ============= */
+.free-text-block {
+  background: var(--yellow);
+  border-left: 3px solid var(--wine);
+  border-radius: 4px;
+  padding: 14px 18px 16px;
+}
+.free-text-block + .free-text-block { margin-top: 10px; }
+.free-text-block .ft-eyebrow {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.22em;
+  color: var(--wine); text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.free-text-block label {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500; font-style: italic;
+  font-size: 17px; line-height: 1.3;
+  color: var(--wine-ink);
+  display: block; margin-bottom: 10px;
+}
+.free-text-block textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.7);
+  border: 1.2px solid rgba(106,71,81,0.18);
+  border-radius: 5px;
+  padding: 10px 12px;
+  font-family: inherit; font-size: 13.5px; color: var(--text);
+  resize: vertical;
+  min-height: 56px;
+}
+.free-text-block textarea:focus {
+  outline: none; border-color: var(--wine);
+  background: white;
+}
+
+/* ============= SUBMIT ============= */
+.submit-row {
+  margin-top: 36px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.btn-primary {
+  background: var(--wine); color: white;
+  border: none; border-radius: 10px;
+  padding: 18px 22px;
+  font-family: inherit; font-size: 15px; font-weight: 600;
+  letter-spacing: 0.005em;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+  width: 100%;
+}
+.btn-primary:hover { background: var(--wine-deep); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary:disabled { background: #C9B0B8; cursor: not-allowed; }
+.error-text {
+  font-size: 12.5px; color: #B22B47;
+  margin-top: 4px; display: none; text-align: center;
+}
+.error-text.show { display: block; }
+
+/* ============= RESULT ============= */
+.result {
+  display: none;
+  margin-top: 40px;
+  border-top: 1px solid var(--pink-line);
+  padding-top: 36px;
+}
+.result.show { display: block; }
+.result .result-eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.24em;
+  color: var(--pink-eyebrow); text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.result h2.result-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500; font-size: 42px; line-height: 1.02;
+  letter-spacing: -0.015em; color: var(--text);
+  margin-bottom: 22px;
+}
+.result h2.result-heading em { font-style: italic; color: var(--wine); }
+@media (max-width: 480px) { .result h2.result-heading { font-size: 32px; } }
+
+.scoreboard {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 10px; margin-bottom: 26px;
+}
+@media (max-width: 480px) { .scoreboard { grid-template-columns: repeat(2, 1fr); } }
+.score-tile {
+  background: white;
+  border: 1.4px solid var(--pink-line);
+  border-radius: 10px;
+  padding: 12px 8px 14px;
+  text-align: center;
+  position: relative;
+}
+.score-tile.winner {
+  background: var(--wine); border-color: var(--wine);
+  color: white;
+}
+.score-tile .lever-name {
+  font-size: 9.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  margin-bottom: 6px; color: var(--wine);
+}
+.score-tile.winner .lever-name { color: var(--pink); }
+.score-tile .score-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-weight: 600;
+  font-size: 32px; line-height: 1; color: var(--wine);
+}
+.score-tile.winner .score-val { color: white; }
+.score-tile .of {
+  font-size: 11px; color: var(--text-muted); margin-left: 4px;
+}
+.score-tile.winner .of { color: rgba(255,255,255,0.7); }
+.score-tile .winner-tag {
+  position: absolute; top: -7px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--pink); color: var(--wine-deep);
+  font-size: 8.5px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 3px 9px; border-radius: 3px;
+  white-space: nowrap;
+}
+
+.dx-card-result {
+  background: white;
+  border-left: 3px solid var(--wine);
+  border-radius: 8px;
+  padding: 22px 24px 24px;
+  margin-bottom: 26px;
+  box-shadow: 0 2px 12px rgba(58,16,28,0.05);
+}
+.dx-card-result p {
+  font-size: 14px; line-height: 1.6; color: var(--text);
+  margin-bottom: 10px;
+}
+.dx-card-result p:last-child { margin-bottom: 0; }
+.dx-card-result p strong {
+  color: var(--wine); font-weight: 700;
+  display: inline-block; margin-right: 4px;
+}
+
+/* ============= CONFIRM CTA ============= */
+.confirm-cta {
+  background: radial-gradient(ellipse at 30% 20%, var(--wine-warm) 0%, var(--wine) 60%, var(--wine-deep) 100%);
+  border-radius: 14px;
+  padding: 26px 28px 28px;
+  color: white;
+}
+.confirm-cta .eb {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.24em;
+  color: var(--pink); text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.confirm-cta h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500; font-size: 26px; line-height: 1.12;
+  margin-bottom: 12px;
+}
+.confirm-cta h3 em { font-style: italic; color: var(--pink); }
+.confirm-cta p {
+  font-size: 13.5px; line-height: 1.55;
+  color: rgba(255,255,255,0.92); margin-bottom: 18px;
+}
+.btn-confirm {
+  background: var(--pink); color: var(--wine-deep);
+  border: none; border-radius: 8px;
+  padding: 16px 22px;
+  font-family: inherit; font-size: 15px; font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+  width: 100%;
+  letter-spacing: 0.01em;
+}
+.btn-confirm:hover { background: white; }
+
+/* ============= MODAL ============= */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(31,9,16,0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center;
+  z-index: 200;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.modal-backdrop.show { display: flex; opacity: 1; }
+.modal {
+  background: var(--pink-bg-soft);
+  border-radius: 14px;
+  width: 100%; max-width: 480px;
+  padding: 28px 28px 28px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  transform: translateY(12px);
+  transition: transform 0.2s;
+}
+.modal-backdrop.show .modal { transform: translateY(0); }
+@media (max-width: 480px) { .modal { padding: 24px 22px 24px; } }
+.modal-close {
+  position: absolute; top: 14px; right: 16px;
+  background: transparent; border: none;
+  font-size: 22px; line-height: 1;
+  color: var(--wine); cursor: pointer;
+  padding: 6px;
+}
+.modal-close:hover { color: var(--wine-deep); }
+.modal .modal-eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.24em;
+  color: var(--pink-eyebrow); text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.modal h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500; font-size: 30px; line-height: 1.08;
+  color: var(--wine); margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+.modal h3 em { font-style: italic; }
+.modal p {
+  font-size: 13.5px; line-height: 1.55;
+  color: var(--text); margin-bottom: 10px;
+}
+.modal p strong { color: var(--wine); font-weight: 700; }
+.modal .modal-where {
+  background: white;
+  border: 1px solid var(--pink-line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 14px 0 16px;
+  font-size: 12.5px; line-height: 1.5;
+  color: var(--text);
+}
+.modal .modal-where .label {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.2em;
+  color: var(--pink-eyebrow); text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.modal-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.btn-modal-primary {
+  background: var(--wine); color: white;
+  border: none; border-radius: 8px;
+  padding: 14px 18px;
+  font-family: inherit; font-size: 14.5px; font-weight: 600;
+  cursor: pointer; transition: background 0.15s;
+  width: 100%;
+}
+.btn-modal-primary:hover { background: var(--wine-deep); }
+.btn-modal-secondary {
+  background: white; color: var(--wine);
+  border: 1.4px solid var(--wine);
+  border-radius: 8px;
+  padding: 13px 18px;
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: background 0.15s;
+  width: 100%;
+}
+.btn-modal-secondary:hover { background: var(--pink-bg); }
+.modal-skip {
+  text-align: center;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--pink-line);
+  font-size: 12px; color: var(--text-muted);
+}
+.modal-skip a {
+  color: var(--wine); text-decoration: underline;
+  text-underline-offset: 2px; cursor: pointer;
+  font-weight: 600;
+}
+
+/* ============= TOAST ============= */
+.copied-toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--wine-deep); color: white;
+  padding: 12px 22px; border-radius: 8px;
+  font-size: 13px; font-weight: 600;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 300;
+}
+.copied-toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+
+.footer-note {
+  text-align: center;
+  font-size: 10.5px; letter-spacing: 0.18em;
+  color: var(--pink-eyebrow); text-transform: uppercase;
+  margin-top: 44px; font-weight: 600;
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand-row">
+      <span class="wordmark">voics.</span>
+      <span class="eyebrow">Pre-call prep</span>
+    </div>
+    <h1>Find your<br><em>bottleneck.</em></h1>
+    <p>Twelve questions. Three minutes. You'll know the one thing actually holding you back before we get on the call. Fill it in, confirm your slot, and we'll come ready to fix it.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">4</div><div class="lbl">levers, one is yours</div></div>
+      <div class="hero-stat"><div class="num">12</div><div class="lbl">quick questions</div></div>
+      <div class="hero-stat"><div class="num">1</div><div class="lbl">conversation that fixes it</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="framework">
+    <div class="tag">The core idea</div>
+    <h2>The problem is rarely <em>where you think.</em></h2>
+    <p>When a doctor treats a sore ear, they don't hunt for fifty things across your body. They find the one cause and give you the one prescription. Most businesses stuck between 5K and 50K a month do the opposite — they treat the obvious symptom ("I need more leads") and never touch the real constraint.</p>
+    <div class="quote">"You can't out-traffic a positioning problem, and you can't out-post a sales problem. Find the one thing that's actually holding you back, then fix only that."</div>
+    <div class="levers-mini">
+      <div class="lever-mini"><div class="num">01</div><div class="name">Offer</div></div>
+      <div class="lever-mini"><div class="num">02</div><div class="name">Content &amp; traffic</div></div>
+      <div class="lever-mini"><div class="num">03</div><div class="name">Sales</div></div>
+      <div class="lever-mini"><div class="num">04</div><div class="name">Scale</div></div>
+    </div>
+  </div>
+
+  <form id="bottleneckForm" novalidate>
+
+    <!-- ================ ABOUT YOU ================ -->
+    <section class="section">
+      <div class="section-marker">
+        <div class="roman">00</div>
+        <div class="marker-label">
+          <div class="label-top">First</div>
+          <div class="label-main">About you.</div>
+        </div>
+      </div>
+
+      <div class="id-field">
+        <label class="id-lbl" for="name">Your name</label>
+        <input class="line-input" type="text" id="name" name="name" placeholder="What should we call you?" required>
+      </div>
+      <div class="id-field">
+        <label class="id-lbl" for="business">Your business</label>
+        <input class="line-input" type="text" id="business" name="business" placeholder="The brand or company name" required>
+      </div>
+      <div class="id-field">
+        <label class="id-lbl" for="link">Where we can find you (one link)</label>
+        <input class="line-input" type="text" id="link" name="link" placeholder="instagram.com/… or yoursite.com">
+      </div>
+      <div class="id-field">
+        <label class="id-lbl" for="offer_line">What you sell, in one line</label>
+        <input class="line-input" type="text" id="offer_line" name="offer_line" placeholder="The short version — who you help and how" required>
+      </div>
+      <div class="id-field">
+        <label class="id-lbl">Current monthly revenue</label>
+        <div class="pills" data-name="revenue">
+          <label class="pill"><input type="radio" name="revenue" value="Under $5K">Under $5K</label>
+          <label class="pill"><input type="radio" name="revenue" value="$5K–$15K">$5K–$15K</label>
+          <label class="pill"><input type="radio" name="revenue" value="$15K–$50K">$15K–$50K</label>
+          <label class="pill"><input type="radio" name="revenue" value="$50K–$100K">$50K–$100K</label>
+          <label class="pill"><input type="radio" name="revenue" value="$100K+">$100K+</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================ 01 OFFER ================ -->
+    <section class="section">
+      <div class="section-marker">
+        <div class="roman">01</div>
+        <div class="marker-label">
+          <div class="label-top">Lever one</div>
+          <div class="label-main">The offer.</div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">Q1</div>
+        <div class="q-text">Can you describe what you do in <em>one sentence</em> that lands?</div>
+        <div class="answers" data-name="q1">
+          <label class="answer"><input type="radio" name="q1" value="1"><span class="box"></span>No, I can't get it to one clear sentence</label>
+          <label class="answer"><input type="radio" name="q1" value="2"><span class="box"></span>I have one, but it doesn't always land</label>
+          <label class="answer"><input type="radio" name="q1" value="3"><span class="box"></span>Yes, the right person responds every time</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-num">Q2</div>
+        <div class="q-text">When you pitch your price, <em>what happens?</em></div>
+        <div class="answers" data-name="q2">
+          <label class="answer"><input type="radio" name="q2" value="1"><span class="box"></span>I'm not sure the problem is painful enough to charge this</label>
+          <label class="answer"><input type="radio" name="q2" value="2"><span class="box"></span>It's clear, but I keep hearing "too expensive"</label>
+          <label class="answer"><input type="radio" name="q2" value="3"><span class="box"></span>People close at the price, little friction</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-num">Q3</div>
+        <div class="q-text">How long has this offer been in <em>its current form?</em></div>
+        <div class="answers" data-name="q3">
+          <label class="answer"><input type="radio" name="q3" value="1"><span class="box"></span>Brand new, or I'm changing it constantly</label>
+          <label class="answer"><input type="radio" name="q3" value="2"><span class="box"></span>3 to 12 months, still finding its feet</label>
+          <label class="answer"><input type="radio" name="q3" value="3"><span class="box"></span>12+ months, dialled in</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================ 02 CONTENT ================ -->
+    <section class="section">
+      <div class="section-marker">
+        <div class="roman">02</div>
+        <div class="marker-label">
+          <div class="label-top">Lever two</div>
+          <div class="label-main">Content &amp; traffic.</div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">Q4</div>
+        <div class="q-text">When someone finds you, <em>what do they usually do next?</em></div>
+        <div class="answers" data-name="q4">
+          <label class="answer"><input type="radio" name="q4" value="1"><span class="box"></span>Nothing, or they follow but never book</label>
+          <label class="answer"><input type="radio" name="q4" value="2"><span class="box"></span>They DM but rarely book</label>
+          <label class="answer"><input type="radio" name="q4" value="3"><span class="box"></span>They book qualified calls</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-num">Q5</div>
+        <div class="q-text">Bookings a week from your <em>organic content?</em></div>
+        <div class="answers" data-name="q5">
+          <label class="answer"><input type="radio" name="q5" value="1"><span class="box"></span>0 to 1</label>
+          <label class="answer"><input type="radio" name="q5" value="2"><span class="box"></span>2 to 3</label>
+          <label class="answer"><input type="radio" name="q5" value="3"><span class="box"></span>4 or more</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-num">Q6</div>
+        <div class="q-text">Where does most of your attention <em>come from right now?</em></div>
+        <div class="answers" data-name="q6">
+          <label class="answer"><input type="radio" name="q6" value="1"><span class="box"></span>Cold outbound only — I chase every lead</label>
+          <label class="answer"><input type="radio" name="q6" value="2"><span class="box"></span>A mix of inbound and outbound</label>
+          <label class="answer"><input type="radio" name="q6" value="3"><span class="box"></span>Mostly inbound — content is doing the work</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================ 03 SALES ================ -->
+    <section class="section">
+      <div class="section-marker">
+        <div class="roman">03</div>
+        <div class="marker-label">
+          <div class="label-top">Lever three</div>
+          <div class="label-main">The sales process.</div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">Q7</div>
+        <div class="q-text">Who takes <em>your sales calls?</em></div>
+        <div class="answers" data-name="q7">
+          <label class="answer"><input type="radio" name="q7" value="1"><span class="box"></span>I sell in DMs or by sending a doc</label>
+          <label class="answer"><input type="radio" name="q7" value="2"><span class="box"></span>Only me, every call</label>
+          <label class="answer"><input type="radio" name="q7" value="3"><span class="box"></span>Me plus a setter or closer</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-num">Q8</div>
+        <div class="q-text">Your close rate on calls <em>that happen?</em></div>
+        <div class="answers" data-name="q8">
+          <label class="answer"><input type="radio" name="q8" value="1"><span class="box"></span>I don't track it</label>
+          <label class="answer"><input type="radio" name="q8" value="2"><span class="box"></span>Under 35%</label>
+          <label class="answer"><input type="radio" name="q8" value="3"><span class="box"></span>35% or higher</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-num">Q9</div>
+        <div class="q-text">Of people who book, <em>how many actually show up?</em></div>
+        <div class="answers" data-name="q9">
+          <label class="answer"><input type="radio" name="q9" value="1"><span class="box"></span>Under 50%</label>
+          <label class="answer"><input type="radio" name="q9" value="2"><span class="box"></span>50 to 75%</label>
+          <label class="answer"><input type="radio" name="q9" value="3"><span class="box"></span>75% or higher</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================ 04 SCALE ================ -->
+    <section class="section">
+      <div class="section-marker">
+        <div class="roman">04</div>
+        <div class="marker-label">
+          <div class="label-top">Lever four</div>
+          <div class="label-main">Scale &amp; infrastructure.</div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">Q10</div>
+        <div class="q-text">If revenue doubled tomorrow, <em>what breaks first?</em></div>
+        <div class="answers" data-name="q10">
+          <label class="answer"><input type="radio" name="q10" value="1"><span class="box"></span>No team to deliver it, or I'd burn out</label>
+          <label class="answer"><input type="radio" name="q10" value="2"><span class="box"></span>Sales couldn't handle the volume</label>
+          <label class="answer"><input type="radio" name="q10" value="3"><span class="box"></span>Nothing, I'm built for it</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-num">Q11</div>
+        <div class="q-text">How much is documented vs <em>in your head?</em></div>
+        <div class="answers" data-name="q11">
+          <label class="answer"><input type="radio" name="q11" value="1"><span class="box"></span>Almost nothing</label>
+          <label class="answer"><input type="radio" name="q11" value="2"><span class="box"></span>Some, but most lives in my head</label>
+          <label class="answer"><input type="radio" name="q11" value="3"><span class="box"></span>The team can run most things without me</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-num">Q12</div>
+        <div class="q-text">How much of your week goes to <em>delivery vs growth?</em></div>
+        <div class="answers" data-name="q12">
+          <label class="answer"><input type="radio" name="q12" value="1"><span class="box"></span>Almost all delivery — no time to grow</label>
+          <label class="answer"><input type="radio" name="q12" value="2"><span class="box"></span>Roughly split</label>
+          <label class="answer"><input type="radio" name="q12" value="3"><span class="box"></span>Mostly growth — delivery runs without me</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================ FREE TEXT ================ -->
+    <section class="section">
+      <div class="section-marker">
+        <div class="roman">05</div>
+        <div class="marker-label">
+          <div class="label-top">In your words</div>
+          <div class="label-main">Tell us the rest.</div>
+        </div>
+      </div>
+
+      <div class="free-text-block" style="margin-top: 22px;">
+        <div class="ft-eyebrow">Question</div>
+        <label for="biggest_block">In one sentence — what's the <em>single biggest thing</em> holding your business back right now?</label>
+        <textarea id="biggest_block" name="biggest_block" rows="2" placeholder="Don't overthink it — first instinct"></textarea>
+      </div>
+      <div class="free-text-block">
+        <div class="ft-eyebrow">Question</div>
+        <label for="walk_away">One thing you want to walk away from <em>the call knowing:</em></label>
+        <textarea id="walk_away" name="walk_away" rows="2" placeholder="What does a good call look like for you?"></textarea>
+      </div>
+    </section>
+
+    <div class="submit-row">
+      <button type="submit" class="btn-primary">Reveal my bottleneck →</button>
+      <div id="errorMsg" class="error-text">Fill in the required fields above to get your diagnosis.</div>
+    </div>
+
+  </form>
+
+  <!-- ================ RESULT ================ -->
+  <section id="result" class="result">
+    <div class="result-eyebrow">Your diagnosis</div>
+    <h2 class="result-heading" id="resultHeading">Your bottleneck is <em>the offer.</em></h2>
+
+    <div class="scoreboard" id="scoreboard"></div>
+
+    <div class="dx-card-result" id="dxCard"></div>
+
+    <div class="confirm-cta">
+      <div class="eb">Last step — lock it in</div>
+      <h3>Confirm your call <em>before the slot is released.</em></h3>
+      <p>Slots are limited and we hold them for confirmed prospects only. Send these answers to your success specialist and we'll walk into the call knowing exactly where to go.</p>
+      <button type="button" class="btn-confirm" id="openConfirmBtn">Confirm my call →</button>
+    </div>
+  </section>
+
+  <div class="footer-note">voics · scale your coaching or agency business</div>
+
+</main>
+
+<!-- ================ MODAL ================ -->
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
+    <div class="modal-eyebrow">One last step</div>
+    <h3 id="modalTitle">Confirm your <em>call.</em></h3>
+    <p>To hold your slot, send your answers to <strong>your success specialist</strong> — the person who set up your call.</p>
+
+    <div class="modal-where">
+      <div class="label">Where to find their email</div>
+      It's on your Google Calendar invite for the call — listed as the <strong>organiser</strong>. (You'll also find it in your original confirmation email.)
+    </div>
+
+    <p>If we haven't heard from you 24h before the call, we'll release the spot. Confirmation = you're locked in and we walk into the call ready to fix the bottleneck.</p>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-modal-primary" id="emailBtn">Open email to send</button>
+      <button type="button" class="btn-modal-secondary" id="whatsappBtn">Send via WhatsApp</button>
+      <button type="button" class="btn-modal-secondary" id="copyBtn">Copy answers (paste anywhere)</button>
+    </div>
+
+    <div class="modal-skip">
+      Already confirmed your call? <a id="skipLink">Skip and bring your answers along</a>
+    </div>
+  </div>
+</div>
+
+<div class="copied-toast" id="toast">Copied — paste it back to your specialist</div>
+
+<script>
+// ============== CONFIG ==============
+const VOICS_EMAIL = '';                       // optional — leave blank to force prospects to use the specialist email from their Calendar invite (recommended). Or set to a routing inbox.
+const VOICS_WHATSAPP = '';                    // optional — international format, no +, e.g. 14155551234
+const WEBHOOK_URL = '';                       // optional — POST endpoint (Zapier / Make) to auto-collect submissions
+const SPECIALIST_LABEL = 'success specialist'; // displayed in copy — change if Voics uses a different title
+
+const DIAGNOSES = {
+  offer: {
+    heading: 'Your bottleneck is <em>the offer.</em>',
+    signal: 'Your one-liner doesn\'t land, or the price meets too much friction.',
+    misdiag: 'People blame leads. But more traffic to a confused offer = more no\'s, faster. Volume doesn\'t fix positioning.',
+    work: 'We rebuild it. A bleeding-neck problem, a specific person, a price that matches the result. Everything downstream gets easier.'
+  },
+  content: {
+    heading: 'Your bottleneck is <em>content &amp; traffic.</em>',
+    signal: 'Not enough of the right people are finding you, or they find you and don\'t act.',
+    misdiag: '"I need to post more." Volume without a path to a conversation is noise. Most coaches sitting on warm DMs are missing money already in front of them.',
+    work: 'We build a route from attention to conversation, and audit the warm pipeline you already have before chasing cold.'
+  },
+  sales: {
+    heading: 'Your bottleneck is <em>sales.</em>',
+    signal: 'Leads come in, calls happen, money doesn\'t move — or shows up at half-strength.',
+    misdiag: 'It almost always feels like a leads problem. But if you\'re under 35%, calls aren\'t showing, or you don\'t know your numbers, the front end isn\'t the issue. Conversion is.',
+    work: 'The close mechanic. Who runs the call, what\'s said, what\'s tracked, what\'s broken — including show rate before the call even starts.'
+  },
+  scale: {
+    heading: 'Your bottleneck is <em>scale.</em>',
+    signal: 'Front end works. You\'re the cap. If revenue doubled tomorrow, you\'d burn or break.',
+    misdiag: '"I just need to grow." Growth on a broken back end is a worse problem, not a bigger business.',
+    work: 'People, process, product. What gets out of your head, what gets a team, what gets templatised.'
+  }
+};
+
+const LEVERS = [
+  { key: 'offer', label: 'Offer', qs: ['q1', 'q2', 'q3'] },
+  { key: 'content', label: 'Content', qs: ['q4', 'q5', 'q6'] },
+  { key: 'sales', label: 'Sales', qs: ['q7', 'q8', 'q9'] },
+  { key: 'scale', label: 'Scale', qs: ['q10', 'q11', 'q12'] }
+];
+
+const Q_LABELS = {
+  q1:  ['No clear one-sentence',                  'Have one, doesn\'t always land',   'Yes, lands every time'],
+  q2:  ['Not sure problem is painful enough',     'Clear, but hear "too expensive"', 'People close, little friction'],
+  q3:  ['Brand new / iterating constantly',       '3–12 months, still finding it',    '12+ months, dialled in'],
+  q4:  ['Nothing / follow but don\'t book',       'DM but rarely book',               'Book qualified calls'],
+  q5:  ['0–1 / week',                             '2–3 / week',                       '4+ / week'],
+  q6:  ['Cold outbound only',                     'Mix of inbound + outbound',        'Mostly inbound'],
+  q7:  ['DM / doc sales',                         'Only me, every call',              'Me + setter/closer'],
+  q8:  ['Don\'t track',                           'Under 35%',                        '35%+'],
+  q9:  ['Under 50% show',                         '50–75% show',                      '75%+ show'],
+  q10: ['No team / I\'d burn out',                'Sales couldn\'t handle it',        'Nothing, built for it'],
+  q11: ['Almost nothing',                         'Some, most in my head',            'Team runs without me'],
+  q12: ['All delivery, no time to grow',          'Roughly split',                    'Mostly growth, delivery handled']
+};
+
+// ============== UI WIRING ==============
+document.querySelectorAll('.answer input').forEach(input => {
+  input.addEventListener('change', e => {
+    const name = e.target.name;
+    document.querySelectorAll(`.answers[data-name="${name}"] .answer`).forEach(a => a.classList.remove('checked'));
+    e.target.closest('.answer').classList.add('checked');
+  });
+});
+
+document.querySelectorAll('.pill input').forEach(input => {
+  input.addEventListener('change', e => {
+    const name = e.target.name;
+    document.querySelectorAll(`.pills[data-name="${name}"] .pill`).forEach(p => p.classList.remove('checked'));
+    e.target.closest('.pill').classList.add('checked');
+  });
+});
+
+// ============== SUBMIT ==============
+const form = document.getElementById('bottleneckForm');
+const errorMsg = document.getElementById('errorMsg');
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  errorMsg.classList.remove('show');
+
+  const data = new FormData(form);
+  const required = ['name', 'business', 'offer_line', 'revenue',
+                    'q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12'];
+  const missing = required.filter(k => !data.get(k));
+  if (missing.length) {
+    errorMsg.classList.add('show');
+    const first = form.querySelector(`[name="${missing[0]}"]`);
+    if (first) {
+      const sec = first.closest('.section');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    return;
+  }
+
+  // Score each lever (0–9 now: 3 questions × max 3 points)
+  const scores = LEVERS.map(L => ({
+    key: L.key,
+    label: L.label,
+    score: L.qs.reduce((sum, q) => sum + parseInt(data.get(q), 10), 0)
+  }));
+
+  // Lowest wins. Tiebreaker = upstream order.
+  let winner = scores[0];
+  for (let i = 1; i < scores.length; i++) {
+    if (scores[i].score < winner.score) winner = scores[i];
+  }
+
+  renderResult(scores, winner, data);
+
+  if (WEBHOOK_URL) {
+    const payload = Object.fromEntries(data.entries());
+    payload.bottleneck = winner.key;
+    payload.scores = scores;
+    fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  }
+
+  document.getElementById('result').classList.add('show');
+  document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+function renderResult(scores, winner, data) {
+  const sb = document.getElementById('scoreboard');
+  sb.innerHTML = scores.map(s => `
+    <div class="score-tile ${s.key === winner.key ? 'winner' : ''}">
+      ${s.key === winner.key ? '<div class="winner-tag">Your one</div>' : ''}
+      <div class="lever-name">${s.label}</div>
+      <div><span class="score-val">${s.score}</span><span class="of">/ 9</span></div>
+    </div>
+  `).join('');
+
+  const dx = DIAGNOSES[winner.key];
+  document.getElementById('resultHeading').innerHTML = dx.heading;
+  document.getElementById('dxCard').innerHTML = `
+    <p><strong>Signal —</strong> ${dx.signal}</p>
+    <p><strong>Why it's misdiagnosed —</strong> ${dx.misdiag}</p>
+    <p><strong>What we work on —</strong> ${dx.work}</p>
+  `;
+
+  window.__voicsPayload = { scores, winner, data };
+}
+
+// ============== MODAL ==============
+const modal = document.getElementById('confirmModal');
+const openBtn = document.getElementById('openConfirmBtn');
+const closeBtn = document.getElementById('modalCloseBtn');
+const skipLink = document.getElementById('skipLink');
+
+function openModal() { modal.classList.add('show'); document.body.style.overflow = 'hidden'; }
+function closeModal() { modal.classList.remove('show'); document.body.style.overflow = ''; }
+
+openBtn.addEventListener('click', openModal);
+closeBtn.addEventListener('click', closeModal);
+skipLink.addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('show')) closeModal(); });
+
+// ============== SEND ACTIONS ==============
+function buildSummary() {
+  const { scores, winner, data } = window.__voicsPayload;
+  const get = k => data.get(k) || '—';
+  const ansText = q => {
+    const v = parseInt(data.get(q), 10);
+    return v ? `(${v}/3) ${Q_LABELS[q][v-1]}` : '—';
+  };
+  return [
+`VOICS — Pre-Call Workbook · Find Your Bottleneck`,
+`================================================`,
+``,
+`CALL CONFIRMATION — please confirm me for the booked call.`,
+``,
+`ABOUT ME`,
+`Name: ${get('name')}`,
+`Business: ${get('business')}`,
+`Link: ${get('link')}`,
+`What I sell: ${get('offer_line')}`,
+`Monthly revenue: ${get('revenue')}`,
+``,
+`MY DIAGNOSIS`,
+`Bottleneck → ${winner.label.toUpperCase()} (score ${winner.score}/9)`,
+``,
+`LEVER SCORES`,
+scores.map(s => `  ${s.label.padEnd(8)} ${s.score}/9${s.key === winner.key ? '   ← lowest, this is the one' : ''}`).join('\n'),
+``,
+`01 · THE OFFER`,
+`  Q1 one-liner:    ${ansText('q1')}`,
+`  Q2 pricing:      ${ansText('q2')}`,
+`  Q3 offer age:    ${ansText('q3')}`,
+``,
+`02 · CONTENT & TRAFFIC`,
+`  Q4 next step:    ${ansText('q4')}`,
+`  Q5 bookings/wk:  ${ansText('q5')}`,
+`  Q6 attention:    ${ansText('q6')}`,
+``,
+`03 · SALES`,
+`  Q7 who sells:    ${ansText('q7')}`,
+`  Q8 close rate:   ${ansText('q8')}`,
+`  Q9 show rate:    ${ansText('q9')}`,
+``,
+`04 · SCALE`,
+`  Q10 doubles:     ${ansText('q10')}`,
+`  Q11 docs:        ${ansText('q11')}`,
+`  Q12 delivery/gr: ${ansText('q12')}`,
+``,
+`IN MY OWN WORDS`,
+`Biggest block: ${get('biggest_block') || '—'}`,
+`Walk away with: ${get('walk_away') || '—'}`,
+``
+  ].join('\n');
+}
+
+function showToast(text) {
+  const t = document.getElementById('toast');
+  t.textContent = text;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const text = buildSummary();
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('Copied — paste it back to your specialist');
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Copied — paste it back to your specialist');
+  }
+});
+
+document.getElementById('emailBtn').addEventListener('click', () => {
+  const { winner, data } = window.__voicsPayload;
+  const subject = `CALL CONFIRMATION — ${data.get('name')} (${data.get('business')}) · bottleneck: ${winner.label}`;
+  const body = buildSummary();
+  const to = VOICS_EMAIL || '';
+  window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+
+document.getElementById('whatsappBtn').addEventListener('click', () => {
+  const body = buildSummary();
+  const url = VOICS_WHATSAPP
+    ? `https://wa.me/${VOICS_WHATSAPP}?text=${encodeURIComponent(body)}`
+    : `https://wa.me/?text=${encodeURIComponent(body)}`;
+  window.open(url, '_blank');
+});
+</script>
+
+</body>
+</html>
