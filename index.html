@@ -1002,11 +1002,14 @@ form.addEventListener('submit', e => {
   }
 
   renderResult(scores, winner, data);
+  __formRevealed = true;
 
   if (WEBHOOK_URL) {
     const payload = Object.fromEntries(data.entries());
+    payload.event = 'completed';
     payload.bottleneck = winner.key;
     payload.scores = scores;
+    payload.submitted_at = new Date().toISOString();
     fetch(WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1016,6 +1019,47 @@ form.addEventListener('submit', e => {
 
   document.getElementById('result').classList.add('show');
   document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+// ============== ABANDONMENT TRACKING ==============
+// Fires when a prospect started filling in the form but left without revealing
+// their diagnosis. Useful for setter follow-ups on warm-but-uncommitted leads.
+let __formStarted = false;
+let __formRevealed = false;
+const __ABANDON_MIN_FIELDS = 3;  // only beacon if 3+ fields have content
+
+form.addEventListener('input', () => { __formStarted = true; }, { once: true });
+
+window.addEventListener('pagehide', (e) => {
+  if (e.persisted) return;            // bfcache, not a real exit
+  if (!__formStarted || __formRevealed || !WEBHOOK_URL) return;
+
+  const data = new FormData(form);
+  const entries = [...data.entries()].filter(([, v]) => v && String(v).trim());
+  if (entries.length < __ABANDON_MIN_FIELDS) return;
+
+  // Find roughly where they bailed
+  const orderedKeys = ['name','business','link','offer_line','revenue',
+                       'q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12',
+                       'biggest_block','walk_away'];
+  let lastFilled = null;
+  for (const k of orderedKeys) {
+    const v = data.get(k);
+    if (v && String(v).trim()) lastFilled = k;
+  }
+
+  const payload = {
+    event: 'abandoned',
+    last_field_filled: lastFilled,
+    filled_field_count: entries.length,
+    abandoned_at: new Date().toISOString(),
+    ...Object.fromEntries(entries)
+  };
+
+  navigator.sendBeacon(
+    WEBHOOK_URL,
+    new Blob([JSON.stringify(payload)], { type: 'application/json' })
+  );
 });
 
 function renderResult(scores, winner, data) {
